@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthSphere — E-Santé 4.0</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-50: #E6F1FB;
+      --blue-100: #B5D4F4;
+      --blue-400: #378ADD;
+      --blue-600: #185FA5;
+      --blue-800: #0C447C;
+      --blue-900: #042C53;
+      --green-50: #EAF3DE;
+      --green-100: #C0DD97;
+      --green-600: #3B6D11;
+      --teal-50: #E1F5EE;
+      --teal-100: #9FE1CB;
+      --teal-400: #1D9E75;
+      --teal-600: #0F6E56;
+      --teal-800: #085041;
+      --amber-50: #FAEEDA;
+      --amber-400: #EF9F27;
+      --amber-600: #854F0B;
+      --amber-800: #633806;
+      --red-50: #FCEBEB;
+      --red-200: #F09595;
+      --red-400: #E24B4A;
+      --red-600: #A32D2D;
+      --red-800: #791F1F;
+      --gray-50: #F8F9FA;
+      --gray-100: #F1F3F5;
+      --gray-200: #E9ECEF;
+      --gray-400: #ADB5BD;
+      --gray-600: #6C757D;
+      --gray-800: #343A40;
+      --gray-900: #212529;
+      --white: #FFFFFF;
+      --font-main: 'DM Sans', sans-serif;
+      --font-display: 'DM Serif Display', serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--gray-50);
+      color: var(--gray-900);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--blue-600);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      background: var(--blue-50);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-mark svg { display: block; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover { color: var(--blue-600); }
+    .nav-links a.active { color: var(--blue-600); border-bottom-color: var(--blue-600); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-secure {
+      font-size: 12px;
+      background: var(--teal-50);
+      color: var(--teal-600);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+      border: 1px solid var(--teal-100);
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      color: var(--white);
+      border: none;
+      padding: 10px 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      font-family: var(--font-main);
+    }
+
+    .btn-primary:hover { background: var(--blue-800); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blue-600);
+      border: 1.5px solid var(--blue-600);
+      padding: 10px 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-main);
+    }
+
+    .btn-outline:hover { background: var(--blue-50); }
+
+    /* ===== PAGES ===== */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ===== PAGE ACCUEIL ===== */
+    .hero {
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, var(--blue-50) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 1.8rem;
+      border: 1px solid var(--blue-100);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 1.2rem;
+      color: var(--gray-900);
+      position: relative;
+    }
+
+    .hero h1 span { color: var(--blue-600); }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--gray-600);
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .hero-btns .btn-primary { padding: 14px 32px; font-size: 15px; }
+    .hero-btns .btn-outline { padding: 14px 32px; font-size: 15px; }
+
+    /* Étapes du parcours */
+    .how {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--gray-600);
+      font-size: 15px;
+      margin-bottom: 3.5rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .step-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+    .step-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .step-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--gray-900);
+    }
+
+    .step-card p {
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+
+    .step-arrow {
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+      font-size: 20px;
+      z-index: 1;
+    }
+
+    /* Sécurité */
+    .security {
+      background: var(--blue-900);
+      color: var(--white);
+      padding: 4rem 2rem;
+    }
+
+    .security .section-title { color: var(--white); }
+    .security .section-sub { color: rgba(255,255,255,0.65); }
+
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .sec-item {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .sec-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .sec-item h4 { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+    .sec-item p { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+    /* Stats */
+    .stats {
+      background: var(--teal-800);
+      padding: 3rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 42px;
+      color: var(--teal-100);
+      line-height: 1;
+    }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 6px; }
+
+    /* ===== INSCRIPTION PATIENT ===== */
+    .form-page {
+      max-width: 700px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .progress-wrap {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-steps {
+      display: flex;
+      align-items: center;
+    }
+
+    .pstep {
+      flex: 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .pstep-label {
+      font-size: 12px;
+      color: var(--gray-400);
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .pstep.active .pstep-label { color: var(--blue-600); }
+    .pstep.done .pstep-label { color: var(--teal-600); }
+
+    .pstep-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--gray-200);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-400);
+      transition: all 0.3s;
+    }
+
+    .pstep.active .pstep-circle {
+      border-color: var(--blue-600);
+      background: var(--blue-600);
+      color: var(--white);
+    }
+
+    .pstep.done .pstep-circle {
+      border-color: var(--teal-600);
+      background: var(--teal-600);
+      color: var(--white);
+    }
+
+    .pline {
+      flex: 1;
+      height: 2px;
+      background: var(--gray-200);
+      margin: 0 8px;
+      margin-bottom: 22px;
+      transition: background 0.3s;
+    }
+
+    .pline.done { background: var(--teal-600); }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-card h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+      color: var(--gray-900);
+    }
+
+    .form-card .subtitle {
+      font-size: 14px;
+      color: var(--gray-600);
+      margin-bottom: 2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-700, #495057);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-family: var(--font-main);
+      color: var(--gray-900);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-400);
+      box-shadow: 0 0 0 3px var(--blue-50);
+    }
+
+    .form-group textarea { height: 90px; resize: vertical; }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .btn-next {
+      background: var(--blue-600);
+      color: var(--white);
+      border: none;
+      padding: 12px 28px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--font-main);
+      transition: background 0.2s;
+    }
+
+    .btn-next:hover { background: var(--blue-800); }
+
+    .btn-prev {
+      background: transparent;
+      color: var(--gray-600);
+      border: 1.5px solid var(--gray-200);
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--font-main);
+      transition: all 0.2s;
+    }
+
+    .btn-prev:hover { border-color: var(--gray-400); color: var(--gray-900); }
+
+    /* Questionnaire */
+    .q-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 1.8rem 0 1rem;
+    }
+
+    .q-item {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-900);
+      margin-bottom: 1rem;
+    }
+
+    .q-options {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .q-opt {
+      padding: 7px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--white);
+      color: var(--gray-700, #495057);
+      transition: all 0.15s;
+      font-family: var(--font-main);
+      font-weight: 400;
+    }
+
+    .q-opt:hover { border-color: var(--blue-400); color: var(--blue-600); }
+
+    .q-opt.selected {
+      background: var(--blue-600);
+      color: var(--white);
+      border-color: var(--blue-600);
+    }
+
+    .q-opt.selected-red {
+      background: var(--red-400);
+      color: var(--white);
+      border-color: var(--red-400);
+    }
+
+    .severity { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+
+    .sev-btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      cursor: pointer;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      color: var(--gray-700, #495057);
+      font-family: var(--font-main);
+      font-weight: 400;
+      transition: all 0.15s;
+    }
+
+    .sev-btn.s-leger:hover, .sev-btn.s-leger.active {
+      border-color: var(--teal-400);
+      background: var(--teal-50);
+      color: var(--teal-800);
+    }
+
+    .sev-btn.s-moyen:hover, .sev-btn.s-moyen.active {
+      border-color: var(--amber-400);
+      background: var(--amber-50);
+      color: var(--amber-800);
+    }
+
+    .sev-btn.s-severe:hover, .sev-btn.s-severe.active {
+      border-color: var(--red-400);
+      background: var(--red-50);
+      color: var(--red-600);
+    }
+
+    /* Confirmation */
+    .confirm-box {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .confirm-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--teal-50);
+      border: 2px solid var(--teal-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.8rem;
+    }
+
+    .confirm-box h2 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--teal-800);
+      margin-bottom: 0.8rem;
+    }
+
+    .confirm-box > p {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.7;
+      max-width: 420px;
+      margin: 0 auto 2rem;
+    }
+
+    .confirm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      max-width: 400px;
+      margin: 0 auto 2rem;
+      text-align: left;
+    }
+
+    .confirm-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--gray-800);
+    }
+
+    .confirm-row-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .urgence-banner {
+      background: var(--red-50);
+      border: 1.5px solid var(--red-200);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.5rem;
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .urgence-banner h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--red-600);
+      margin-bottom: 4px;
+    }
+
+    .urgence-banner p {
+      font-size: 13px;
+      color: var(--red-800);
+      line-height: 1.55;
+    }
+
+    /* ===== ESPACE MÉDECIN ===== */
+    .dash {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .dash-header h1 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--gray-900);
+    }
+
+    .dash-header p {
+      font-size: 14px;
+      color: var(--gray-600);
+      margin-top: 4px;
+    }
+
+    .dash-date {
+      font-size: 13px;
+      color: var(--gray-500, #ADB5BD);
+      background: var(--gray-100);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray-500, #ADB5BD);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--gray-500, #ADB5BD);
+      margin-top: 5px;
+    }
+
+    /* Table patients */
+    .table-wrap {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-header-row {
+      display: grid;
+      grid-template-columns: 2fr 2fr 1fr 1.2fr 1fr;
+      padding: 13px 1.5rem;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-500, #ADB5BD);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 2fr 2fr 1fr 1.2fr 1fr;
+      padding: 16px 1.5rem;
+      border-bottom: 1px solid var(--gray-100);
+      align-items: center;
+      transition: background 0.15s;
+    }
+
+    .table-row:last-child { border-bottom: none; }
+    .table-row:hover { background: var(--gray-50); }
+
+    .patient-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--gray-900);
+    }
+
+    .patient-sub {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-top: 2px;
+    }
+
+    .symptomes {
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+
+    .tag-urgence { background: var(--red-50); color: var(--red-600); border: 1px solid var(--red-200); }
+    .tag-modere { background: var(--amber-50); color: var(--amber-800); border: 1px solid #FAC775; }
+    .tag-leger { background: var(--teal-50); color: var(--teal-800); border: 1px solid var(--teal-100); }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-urgence { background: var(--red-400); }
+    .dot-attente { background: var(--amber-400); }
+    .dot-done { background: var(--teal-400); }
+
+    .action-btn {
+      background: var(--blue-600);
+      color: var(--white);
+      border: none;
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: var(--font-main);
+      transition: background 0.2s;
+    }
+
+    .action-btn:hover { background: var(--blue-800); }
+
+    .action-btn.secondary {
+      background: var(--gray-100);
+      color: var(--gray-600);
+      border: 1px solid var(--gray-200);
+    }
+
+    .action-btn.secondary:hover { background: var(--gray-200); }
+
+    /* Alerte urgence */
+    .urgence-alert {
+      background: var(--red-50);
+      border: 1.5px solid var(--red-200);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .urgence-alert-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--red-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .urgence-alert h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--red-600);
+      margin-bottom: 2px;
+    }
+
+    .urgence-alert p {
+      font-size: 13px;
+      color: var(--red-800);
+    }
+
+    .urgence-alert .action-btn {
+      margin-left: auto;
+      background: var(--red-400);
+      flex-shrink: 0;
+    }
+
+    .urgence-alert .action-btn:hover { background: var(--red-600); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--gray-900);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 13px;
+      margin-top: 4rem;
+    }
+
+    footer span { color: var(--blue-100, #B5D4F4); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 34px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .table-header-row,
+      .table-row { grid-template-columns: 2fr 1fr 1fr; }
+      .table-header-row div:nth-child(2),
+      .table-row div:nth-child(2) { display: none; }
+      .stats { gap: 2rem; }
+      .badge-secure { display: none; }
+    }
+
+    @media (max-width: 500px) {
+      .steps { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav">
+  <div class="logo" onclick="showPage('accueil')">
+    <div class="logo-mark">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="8.5" y="2" width="3" height="16" rx="1.5" fill="#185FA5"/>
+        <rect x="2" y="8.5" width="16" height="3" rx="1.5" fill="#185FA5"/>
+      </svg>
+    </div>
+    HealthSphere
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('accueil')" id="nav-accueil" class="active">Accueil</a></li>
+    <li><a onclick="showPage('inscription')" id="nav-inscription">Inscription patient</a></li>
+    <li><a onclick="showPage('medecin')" id="nav-medecin">Espace médecin</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="badge-secure">🔒 Données sécurisées</span>
+    <button class="btn-primary" onclick="showPage('inscription')">Consulter maintenant</button>
+  </div>
+</nav>
+
+<!-- ===================================================== -->
+<!-- PAGE ACCUEIL                                          -->
+<!-- ===================================================== -->
+<div class="page active" id="page-accueil">
+
+  <section class="hero">
+    <div class="hero-badge">E-Santé 4.0 — Disponible 24h/24, 7j/7</div>
+    <h1>Votre santé,<br>analysée par un <span>médecin en chef</span><br>en moins de 24h</h1>
+    <p>Enregistrez vos informations, répondez à notre questionnaire médical et recevez votre ordonnance par email. En cas de maladie grave, une ambulance est envoyée directement à votre domicile.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('inscription')">Je consulte maintenant</button>
+      <button class="btn-outline" onclick="showPage('medecin')">Espace médecin</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2 class="section-title">Comment ça fonctionne ?</h2>
+    <p class="section-sub">Un parcours simple et rapide, de l'inscription à l'ordonnance</p>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num" style="background:var(--blue-50); color:var(--blue-600);">1</div>
+        <h3>Inscription</h3>
+        <p>Créez votre profil patient : informations personnelles, groupe sanguin, allergies et adresse domicile.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:var(--amber-50); color:var(--amber-600);">2</div>
+        <h3>Questionnaire médical</h3>
+        <p>Décrivez vos symptômes en détail grâce à notre questionnaire guidé et interactif.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:var(--teal-50); color:var(--teal-600);">3</div>
+        <h3>Analyse médicale</h3>
+        <p>Le médecin en chef analyse votre dossier et rédige votre ordonnance personnalisée sous 24h.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num" style="background:var(--red-50); color:var(--red-600);">4</div>
+        <h3>Résultat & urgence</h3>
+        <p>Ordonnance reçue par email. En cas de maladie grave détectée, une ambulance est dépêchée chez vous.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="security">
+    <h2 class="section-title">Sécurité & conformité</h2>
+    <p class="section-sub">Vos données médicales sont protégées selon les plus hauts standards</p>
+    <div class="sec-grid">
+      <div class="sec-item">
+        <div class="sec-icon">🔐</div>
+        <div>
+          <h4>Chiffrement des données</h4>
+          <p>Toutes vos données médicales sont chiffrées de bout en bout.</p>
+        </div>
+      </div>
+      <div class="sec-item">
+        <div class="sec-icon">📋</div>
+        <div>
+          <h4>Conformité médicale</h4>
+          <p>Respect des normes médicales et légales en vigueur.</p>
+        </div>
+      </div>
+      <div class="sec-item">
+        <div class="sec-icon">💾</div>
+        <div>
+          <h4>Sauvegardes automatiques</h4>
+          <p>Vos dossiers sont sauvegardés quotidiennement.</p>
+        </div>
+      </div>
+      <div class="sec-item">
+        <div class="sec-icon">🚑</div>
+        <div>
+          <h4>Procédures d'urgence</h4>
+          <p>Protocole d'intervention immédiate actif 24h/24.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-number">12 000+</div>
+      <div class="stat-label">Patients pris en charge</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Taux de satisfaction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">&lt; 24h</div>
+      <div class="stat-label">Délai d'analyse garanti</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Sécurisé & confidentiel</div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 <span>HealthSphere</span> — Solution E-Santé 4.0. Tous droits réservés. Données médicales protégées.
+  </footer>
+</div>
+
+<!-- ===================================================== -->
+<!-- PAGE INSCRIPTION PATIENT                              -->
+<!-- ===================================================== -->
+<div class="page" id="page-inscription">
+  <div class="form-page">
+
+    <!-- Barre de progression -->
+    <div class="progress-wrap">
+      <div class="progress-steps">
+        <div class="pstep active" id="ps1">
+          <div class="pstep-circle" id="pc1">1</div>
+          <div class="pstep-label">Informations</div>
+        </div>
+        <div class="pline" id="pl1"></div>
+        <div class="pstep" id="ps2">
+          <div class="pstep-circle" id="pc2">2</div>
+          <div class="pstep-label">Questionnaire</div>
+        </div>
+        <div class="pline" id="pl2"></div>
+        <div class="pstep" id="ps3">
+          <div class="pstep-circle" id="pc3">3</div>
+          <div class="pstep-label">Confirmation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 1 : Informations personnelles -->
+    <div class="form-card" id="step1">
+      <h2>Informations personnelles</h2>
+      <p class="subtitle">Renseignez vos coordonnées. Ces informations restent strictement confidentielles.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom *</label>
+          <input type="text" placeholder="Ex : Awa" required>
+        </div>
+        <div class="form-group">
+          <label>Nom de famille *</label>
+          <input type="text" placeholder="Ex : Coulibaly" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date de naissance *</label>
+          <input type="date" required>
+        </div>
+        <div class="form-group">
+          <label>Sexe *</label>
+          <select required>
+            <option value="">Sélectionner...</option>
+            <option>Masculin</option>
+            <option>Féminin</option>
+            <option>Autre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Numéro de téléphone *</label>
+          <input type="tel" placeholder="+225 07 00 00 00 00" required>
+        </div>
+        <div class="form-group">
+          <label>Adresse email (pour l'ordonnance) *</label>
+          <input type="email" placeholder="votre@email.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Adresse complète du domicile * (utilisée pour l'ambulance si nécessaire)</label>
+        <input type="text" placeholder="Numéro, rue, quartier, commune, ville..." required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Groupe sanguin</label>
+          <select>
+            <option value="">Inconnu</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Allergies connues</label>
+          <input type="text" placeholder="Ex : Pénicilline, arachides — ou Aucune">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Traitements médicaux en cours</label>
+        <input type="text" placeholder="Médicaments que vous prenez actuellement — ou Aucun">
+      </div>
+
+      <div class="form-actions">
+        <div></div>
+        <button class="btn-next" onclick="goStep(2)">Suivant &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 2 : Questionnaire médical -->
+    <div class="form-card" id="step2" style="display:none;">
+      <h2>Questionnaire médical</h2>
+      <p class="subtitle">Répondez honnêtement pour permettre au médecin d'établir le meilleur diagnostic possible.</p>
+
+      <div class="q-section-title">Durée et nature des symptômes</div>
+
+      <div class="q-item">
+        <div class="q-text">Depuis combien de temps avez-vous ces symptômes ?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="selOne(this)">Moins de 24h</div>
+          <div class="q-opt" onclick="selOne(this)">1 à 3 jours</div>
+          <div class="q-opt" onclick="selOne(this)">4 à 7 jours</div>
+          <div class="q-opt" onclick="selOne(this)">Plus d'une semaine</div>
+          <div class="q-opt" onclick="selOne(this)">Plus d'un mois</div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-text">Quels symptômes ressentez-vous ? (plusieurs choix possibles)</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="toggleOpt(this)">Fièvre</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Toux</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Douleurs</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Fatigue intense</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Vomissements</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Difficultés à respirer</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Maux de tête</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Douleurs thoraciques</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Diarrhée</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Éruption cutanée</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Autre</div>
+        </div>
+      </div>
+
+      <div class="q-section-title">Évaluation de la gravité</div>
+
+      <div class="q-item">
+        <div class="q-text">Comment évaluez-vous l'intensité de vos symptômes ?</div>
+        <div class="severity">
+          <div class="sev-btn s-leger" onclick="selSev(this)">😊 Légère — gêne mineure</div>
+          <div class="sev-btn s-moyen" onclick="selSev(this)">😟 Modérée — impacte mon quotidien</div>
+          <div class="sev-btn s-severe" onclick="selSev(this)">🚨 Sévère — douleur intense / urgence</div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-text">Avez-vous de la fièvre ? Si oui, laquelle ?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="selOne(this)">Non, pas de fièvre</div>
+          <div class="q-opt" onclick="selOne(this)">Légère (37 – 38°C)</div>
+          <div class="q-opt" onclick="selOne(this)">Élevée (38 – 39°C)</div>
+          <div class="q-opt" onclick="selOne(this, true)">Très élevée (39°C et plus)</div>
+        </div>
+      </div>
+
+      <div class="q-section-title">Antécédents médicaux</div>
+
+      <div class="q-item">
+        <div class="q-text">Avez-vous des maladies chroniques connues ?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="toggleOpt(this)">Diabète</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Hypertension</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Asthme</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Insuffisance cardiaque</div>
+          <div class="q-opt" onclick="toggleOpt(this)">VIH / SIDA</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Tuberculose</div>
+          <div class="q-opt" onclick="toggleOpt(this)">Aucune</div>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-text">Avez-vous déjà consulté pour ce problème ?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="selOne(this)">Non, première consultation</div>
+          <div class="q-opt" onclick="selOne(this)">Oui, mais sans amélioration</div>
+          <div class="q-opt" onclick="selOne(this)">Oui, rechute</div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:1.5rem;">
+        <label>Description libre de vos symptômes</label>
+        <textarea placeholder="Décrivez en détail ce que vous ressentez : localisation, intensité, ce qui aggrave ou soulage la douleur, autres observations importantes..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-prev" onclick="goStep(1)">&larr; Retour</button>
+        <button class="btn-next" onclick="goStep(3)">Soumettre mon dossier</button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 3 : Confirmation -->
+    <div class="form-card" id="step3" style="display:none;">
+      <div class="confirm-box">
+        <div class="confirm-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <path d="M7 18l8 8 14-14" stroke="#0F6E56" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>Dossier soumis avec succès !</h2>
+        <p>Votre questionnaire médical a été transmis en toute sécurité au médecin en chef. Vous recevrez votre analyse et votre ordonnance dans les 24 heures.</p>
+        <div class="confirm-list">
+          <div class="confirm-row">
+            <div class="confirm-row-icon" style="background:var(--blue-50);">📧</div>
+            <div>L'ordonnance sera envoyée à votre adresse email</div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-row-icon" style="background:var(--teal-50);">⏱</div>
+            <div>Analyse médicale garantie sous 24 heures</div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-row-icon" style="background:var(--amber-50);">🔒</div>
+            <div>Données protégées et strictement confidentielles</div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-row-icon" style="background:var(--gray-50);">📱</div>
+            <div>Notification SMS de confirmation envoyée</div>
+          </div>
+        </div>
+        <div class="urgence-banner">
+          <div style="font-size:26px; flex-shrink:0; margin-top:2px;">🚑</div>
+          <div>
+            <h4>Protocole d'urgence — Activation automatique</h4>
+            <p>Si votre état de santé nécessite une intervention médicale immédiate, une ambulance sera automatiquement dépêchée à l'adresse domicile que vous avez fournie, sans aucun délai supplémentaire.</p>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:2rem; padding:12px 32px;" onclick="showPage('accueil')">Retour à l'accueil</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- PAGE ESPACE MÉDECIN                                   -->
+<div class="page" id="page-medecin">
+  <div class="dash">
+
+    <div class="dash-header">
+      <div>
+        <h1>Tableau de bord médecin</h1>
+        <p>Médecin en chef — Dossiers patients en attente d'analyse et de traitement</p>
+      </div>
+      <div class="dash-date">Dimanche 22 mars 2026 — 14:35</div>
+    </div>
+
+    <!-- Alerte urgences actives -->
+    <div class="urgence-alert">
+      <div class="urgence-alert-icon">🚑</div>
+      <div>
+        <h4>2 urgences actives — Ambulances en route</h4>
+        <p>Koné Amara (Abidjan) et Traoré Mariama (Bouaké) — Prise en charge immédiate requise</p>
+      </div>
+      <button class="action-btn" style="background:var(--red-400);">Voir les urgences</button>
+    </div>
+
+    <!-- Métriques -->
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Dossiers en attente</div>
+        <div class="metric-value" style="color:var(--blue-600);">7</div>
+        <div class="metric-sub">À analyser aujourd'hui</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Traités aujourd'hui</div>
+        <div class="metric-value" style="color:var(--teal-600);">12</div>
+        <div class="metric-sub">Ordonnances envoyées</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Urgences actives</div>
+        <div class="metric-value" style="color:var(--red-400);">2</div>
+        <div class="metric-sub">Ambulances dépêchées</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Total ce mois</div>
+        <div class="metric-value">348</div>
+        <div class="metric-sub">Consultations traitées</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Délai moyen</div>
+        <div class="metric-value" style="color:var(--teal-600);">8h</div>
+        <div class="metric-sub">Bien en dessous de 24h</div>
+      </div>
+    </div>
+
+    <!-- Tableau des patients -->
+    <div class="table-wrap">
+      <div class="table-header-row">
+        <div>Patient</div>
+        <div>Symptômes principaux</div>
+        <div>Gravité</div>
+        <div>Statut</div>
+        <div>Action</div>
+      </div>
+
+      <div class="table-row">
+        <div>
+          <div class="patient-name">Koné Amara</div>
+          <div class="patient-sub">32 ans · Abidjan · Reçu il y a 1h</div>
+        </div>
+        <div class="symptomes">Fièvre 39.5°C, difficultés respiratoires sévères</div>
+        <div><span class="tag tag-urgence">URGENCE</span></div>
+        <div><span class="status"><span class="dot dot-urgence"></span>Ambulance envoyée</span></div>
+        <div><button class="action-btn">Analyser</button></div>
+      </div>
+
+      <div class="table-row">
+        <div>
+          <div class="patient-name">Traoré Mariama</div>
+          <div class="patient-sub">45 ans · Bouaké · Reçu il y a 2h</div>
+        </div>
+        <div class="symptomes">Douleurs thoraciques, fatigue intense, palpitations</div>
+        <div><span class="tag tag-urgence">URGENCE</span></div>
+        <div><span class="status"><span class="dot dot-urgence"></span>En cours</span></div>
+        <div><button class="action-btn">Analyser</button></div>
+      </div>
+
+      <div class="table-row">
+        <div>
+          <div class="patient-name">Diallo Fatou</div>
+          <div class="patient-sub">28 ans · Yamoussoukro · Reçu il y a 3h</div>
+        </div>
+        <div class="symptomes">Toux persistante, maux de tête, légère fièvre</div>
+        <div><span class="tag tag-modere">Modéré</span></div>
+        <div><span class="status"><span class="dot dot-attente"></span>En attente</span></div>
+        <div><button class="action-btn">Analyser</button></div>
+      </div>
+
+      <div class="table-row">
+        <div>
+          <div class="patient-name">Bamba Oumar</div>
+          <div class="patient-sub">19 ans · San-Pédro · Reçu il y a 5h</div>
+        </div>
+        <div class="symptomes">Vomissements répétés, fatigue, diarrhée</div>
+        <div><span class="tag tag-modere">Modéré</span></div>
+        <div><span class="status"><span class="dot dot-attente"></span>En attente</span></div>
+        <div><button class="action-btn">Analyser</button></div>
+      </div>
+
+      <div class="table-row">
+        <div>
+          <div class="patient-name">Séka Armelle</div>
+          <div class="patient-sub">36 ans · Abidjan · Reçu il y a 6h</div>
+        </div>
+        <div class="symptomes">Éruption cutanée, démangeaisons</div>
+        <div><span class="tag tag-leger">Léger</span></div>
+        <div><span class="status"><span class="dot dot-attente"></span>En attente</span></div>
+        <div><button class="action-btn">Analyser</button></div>
+      </div>
+
+      <div class="table-row">
+        <div>
+          <div class="patient-name">Coulibaly Awa</div>
+          <div class="patient-sub">55 ans · Abidjan · Traité ce matin</div>
+        </div>
+        <div class="symptomes">Maux de tête légers, légère fatigue</div>
+        <div><span class="tag tag-leger">Léger</span></div>
+        <div><span class="status"><span class="dot dot-done"></span>Ordonnance envoyée</span></div>
+        <div><button class="action-btn secondary">Voir dossier</button></div>
+      </div>
+
+      <div class="table-row">
+        <div>
+          <div class="patient-name">Yao Kobenan</div>
+          <div class="patient-sub">62 ans · Daloa · Traité ce matin</div>
+        </div>
+        <div class="symptomes">Douleurs articulaires, fatigue chronique</div>
+        <div><span class="tag tag-modere">Modéré</span></div>
+        <div><span class="status"><span class="dot dot-done"></span>Ordonnance envoyée</span></div>
+        <div><button class="action-btn secondary">Voir dossier</button></div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 <span>HealthSphere</span> — Solution E-Santé 4.0. Tous droits réservés. Données médicales protégées.
+  </footer>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // Navigation entre pages
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(function(p) {
+      p.classList.remove('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function(a) {
+      a.classList.remove('active');
+    });
+    document.getElementById('page-' + name).classList.add('active');
+    var navEl = document.getElementById('nav-' + name);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // Navigation multi-étapes
+  function goStep(n) {
+    for (var i = 1; i <= 3; i++) {
+      var stepEl = document.getElementById('step' + i);
+      var pcEl = document.getElementById('pc' + i);
+      var psEl = document.getElementById('ps' + i);
+
+      stepEl.style.display = (i === n) ? 'block' : 'none';
+
+      psEl.className = 'pstep';
+      if (i < n) {
+        psEl.classList.add('done');
+        pcEl.textContent = '✓';
+      } else if (i === n) {
+        psEl.classList.add('active');
+        pcEl.textContent = i;
+      } else {
+        pcEl.textContent = i;
+      }
+
+      // Lignes de progression
+      if (i < 3) {
+        var plEl = document.getElementById('pl' + i);
+        if (plEl) {
+          plEl.className = (i < n) ? 'pline done' : 'pline';
+        }
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  // Sélection unique dans un groupe
+  function selOne(el, isRed) {
+    var group = el.parentElement;
+    group.querySelectorAll('.q-opt').forEach(function(o) {
+      o.classList.remove('selected', 'selected-red');
+    });
+    if (isRed) {
+      el.classList.add('selected-red');
+    } else {
+      el.classList.add('selected');
+    }
+  }
+
+  // Sélection multiple (toggle)
+  function toggleOpt(el) {
+    el.classList.toggle('selected');
+  }
+
+  // Sélection sévérité
+  function selSev(el) {
+    el.parentElement.querySelectorAll('.sev-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
